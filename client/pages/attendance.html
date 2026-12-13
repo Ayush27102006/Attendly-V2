@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Attendance — Attendly</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+  <div class="app-layout">
+
+    <div id="sidebar-mount"></div>
+
+    <div class="main-content">
+
+      <header class="topbar" role="banner">
+        <div class="topbar-left">
+          <div class="page-title">Attendance Records</div>
+          <div class="page-subtitle">Subject-wise breakdown with filters</div>
+        </div>
+        <div class="topbar-right">
+          <div class="topbar-date" id="topbar-date"></div>
+          <button class="btn-menu" id="btn-menu" aria-label="Open navigation menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="page-content" id="main" role="main">
+        <!-- Entire attendance section rendered by attendance.js -->
+        <form id="record-editor" class="card editor">
+          <label>Subject<select id="record-select"><option value="">Add a subject…</option></select></label>
+          <div id="new-fields"><label>Subject code<input id="subject-code" maxlength="20" placeholder="DBMS"></label>
+          <label>Subject name<input id="subject-name" maxlength="80" placeholder="Database Management Systems"></label></div>
+          <p id="record-info"></p>
+          <label>Date checked or class date<input type="date" id="record-date" required></label>
+          <label>Attended<input id="record-attended" type="number" min="0" step="1" value="0" required></label>
+          <label>Held<input id="record-held" type="number" min="0" step="1" value="0" required></label>
+          <div class="editor-actions"><button class="filter-btn" value="save">Save portal counts</button>
+          <button class="filter-btn" value="present">Mark Present</button>
+          <button class="filter-btn" value="absent">Mark Absent</button></div>
+          <p id="record-message" role="status"></p>
+        </form>
+        <div id="attendance-container"></div>
+      </main>
+
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/attendance.js"></script>
+</body>
+</html>

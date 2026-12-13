@@ -1,0 +1,36 @@
+CREATE DATABASE IF NOT EXISTS attendly CHARACTER SET utf8mb4;
+USE attendly;
+
+CREATE TABLE IF NOT EXISTS students (
+  roll VARCHAR(20) PRIMARY KEY,
+  name VARCHAR(64) NOT NULL,
+  semester TINYINT UNSIGNED NOT NULL,
+  password_hash CHAR(161) NOT NULL
+);
+CREATE TABLE IF NOT EXISTS sessions (
+  token_hash CHAR(64) PRIMARY KEY,
+  roll VARCHAR(20) NOT NULL,
+  expires DATETIME NOT NULL,
+  FOREIGN KEY (roll) REFERENCES students(roll) ON DELETE CASCADE
+);
+CREATE TABLE IF NOT EXISTS subjects (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  roll VARCHAR(20) NOT NULL,
+  code VARCHAR(20) NOT NULL,
+  name VARCHAR(80) NOT NULL,
+  held INT UNSIGNED NOT NULL,
+  attended INT UNSIGNED NOT NULL,
+  checked_on DATE NOT NULL,
+  revision INT UNSIGNED NOT NULL DEFAULT 1,
+  UNIQUE (roll, code),
+  CHECK (attended <= held),
+  FOREIGN KEY (roll) REFERENCES students(roll) ON DELETE CASCADE
+);
+CREATE TABLE IF NOT EXISTS class_marks (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  subject_id INT UNSIGNED NOT NULL,
+  class_date DATE NOT NULL,
+  present BOOLEAN NOT NULL,
+  INDEX (subject_id, class_date),
+  FOREIGN KEY (subject_id) REFERENCES subjects(id) ON DELETE CASCADE
+);

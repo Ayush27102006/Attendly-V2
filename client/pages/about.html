@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Attendly</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+  <div class="app-layout">
+
+    <div id="sidebar-mount"></div>
+
+    <div class="main-content">
+
+      <header class="topbar" role="banner">
+        <div class="topbar-left">
+          <div class="page-title">About Attendly</div>
+          <div class="page-subtitle">College project documentation &amp; architecture</div>
+        </div>
+        <div class="topbar-right">
+          <div class="topbar-date" id="topbar-date"></div>
+          <button class="btn-menu" id="btn-menu" aria-label="Open navigation menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="page-content" id="main" role="main" style="max-width:900px;">
+        <article class="card">
+          <h2>How Attendly works</h2>
+          <p>Start with the counts shown in your student portal. Record subsequent classes on the Attendance page. Use Correct totals whenever you check the portal again.</p>
+          <p>The dashboard and bunk calculator share your saved totals. The calendar shows individual classes you record here. The timetable is an example CSE schedule.</p>
+          <h3>Project architecture</h3>
+          <p>HTML, CSS and JavaScript render the interface. Express checks your session and handles requests. MySQL stores accounts, subject totals and class marks. Passwords are salted and hashed.</p>
+        </article>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/layout.js"></script>
+  <script>
+    // About page: requires auth + init layout, no extra data loading needed
+    const student = requireAuth();
+    initLayout(student, "about");
+  </script>
+</body>
+</html>

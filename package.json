@@ -1,0 +1,24 @@
+{
+  "name": "attendly",
+  "version": "1.0.0",
+  "description": "Attendly \u2014 Student Attendance Management System. A college project built with Vanilla JS, Node.js, and Express.",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server/server.js"
+  },
+  "keywords": [
+    "attendance",
+    "student",
+    "college",
+    "dashboard"
+  ],
+  "author": "Ayush Mahajan",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "mysql2": "^3.26.1"
+  },
+  "engines": {
+    "node": ">=22.9.0"
+  }
+}
